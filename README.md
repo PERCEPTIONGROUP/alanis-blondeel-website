@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Alanis Blondeel — website
 
-## Getting Started
+Tweetalige (NL/EN) artist-website. Next.js 16 (App Router) · Tailwind v4 · Motion (Framer Motion) · gericht op hosting via Vercel.
 
-First, run the development server:
+## Lokaal draaien
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run dev      # http://localhost:3000  (→ /nl)
+npm run build    # productie-build
+npm start        # productie preview
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Structuur
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+src/
+  app/[locale]/        Alle pagina's (root layout zit hier; lang = nl|en)
+    page.tsx           Home: hero-autoloop + uitgelicht werk-te-koop + secties
+    paintings/         Schilderijen-galerij met serie-filter
+    lichtvizier/       Lichtvizier-werk
+    projecten/         Projectenlijst + projecten/[slug] detail
+    werk/[slug]/       Werk-detail met "Interesse?"-knop → contact
+    about/  contact/
+  components/          Nav, HeroAutoloop, ColorField, WorkCard, ContactForm, …
+  content/             ← HIER pas je inhoud aan (tot de CMS gekoppeld is)
+    works.ts           Schilderijen & lichtvizier-werken (titel, reeks, prijs, …)
+    projects.ts        Projecten
+    site.ts            Naam, bio, contact, hero-woorden
+  i18n/                Talen (config) + UI-teksten (dictionaries)
+  proxy.ts             Taal-redirects (Next 16 "middleware")
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Inhoud aanpassen (voorlopig, zonder CMS)
 
-## Learn More
+- **Werk toevoegen/wijzigen:** bewerk `src/content/works.ts`. Elk werk heeft
+  een NL- en EN-titel, reeks, jaar, techniek, formaat, prijs (`null` = op aanvraag),
+  `forSale`, `featured` (verschijnt op de home), en een `palette` (kleuren).
+- **Echte foto's:** zet beelden in `public/works/…` en vul `image: "/works/naam.jpg"`
+  in bij het werk. Zolang `image` leeg is, toont de site een abstract kleurvlak
+  (bewust, past bij de stijl).
+- **Bio / contact:** `src/content/site.ts`.
 
-To learn more about Next.js, take a look at the following resources:
+## Kleuren (palet uit de schilderijen)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+`orange · terra · ochre · petrol · cobalt · blush · plum · moss` — gedefinieerd in
+`src/app/globals.css`. Pas daar tonen aan; `palette`-velden in de content verwijzen ernaar.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Nog te doen
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Sanity CMS** koppelen, zodat werken/prijzen/foto's via een dashboard beheerd
+  worden (vereist eenmalig inloggen met een Sanity-account).
+- Publiceren op **Vercel** en `alanisblondeel.com` koppelen.
